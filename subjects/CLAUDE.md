@@ -13,7 +13,8 @@ missing, ask. `../.context/book.json` has the PDF page I'm on in each book. Each
   links between them depend on the names.
 - `progress.md`: where I am, what I missed, what to retry. You maintain it.
 - `notes/`: my notes, in Typst or Markdown. Mine to write.
-- `practice/`: problem sheets.
+- `practice/`: problem sheets. Yours to write.
+- `template.typ`: what notes and sheets import. A new subject starts with a copy of another's.
 
 ## Starting a session
 
@@ -50,6 +51,21 @@ you invented: `uv run --no-project --with sympy python -c '...'`. For proofs, ch
 - Never write or rewrite my notes. Point out errors and gaps and let me fix them. Fixing Typst
   syntax is fine when I ask.
 - Write maths in `.typ` files as Typst. In the terminal use plain text or code blocks, which render there.
+
+## Practice sheets
+
+When I ask for practice, write a new sheet to `<subject>/practice/YYYY-MM-DD-<topic>.typ`. Never put
+problems in my notes, and never change a sheet I've started: write another.
+
+- Import the template and use its `note` for the title and `problem` for each problem, whose first
+  argument is its source: the note's file name, or the book's printed pages and exercise.
+- About five problems, easiest first, on what I'm working on and what I've missed.
+- No answers, hints or worked steps, not even in comments. Work out the answers to check the problems
+  are sound, but don't show me those either.
+- Check that it compiles: `typst compile --root . <sheet>`, from this folder.
+- Then tell me its name. I open it with ctrl-space, work on paper, and type my answers here or drop in
+  a photo. Go through them by the rules above. Save a photo only if I ask.
+- Log a miss from a sheet as its file name and number, like `2026-12-28-span #3`.
 
 ## Comments on my notes
 
