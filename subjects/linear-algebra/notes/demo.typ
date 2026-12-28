@@ -1,4 +1,4 @@
-#import "template.typ": *
+#import "../template.typ": *
 #show: note.with("Typst demo")
 
 Syntax examples to copy from. Delete this file whenever you like.

@@ -1,5 +1,5 @@
 // Start a note with:
-//   #import "template.typ": *
+//   #import "../template.typ": *
 //   #show: note.with("Title")
 
 #let ihat = $hat(dotless.i)$
