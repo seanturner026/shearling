@@ -15,6 +15,15 @@ is for the tutor, not for you: never solve or reveal practice problems, or open 
 - Blocks show terminals by address (`t3`). By name, a block that loads before its terminal stays dead.
 - Terminals are found by name: `shearling-nvim`, `shearling-tutor`.
 
+## The PDF panes
+
+- One mod, twice: `part: "preview"` and `part: "book"`. Pages are PNGs from poppler, named by content, in
+  Herdr's `data/shearling-pdf/`; `image()` can't read anywhere else.
+- A new image loads under the old one before replacing it. Swapping outright shows a blank frame.
+- A hidden pane doesn't redraw until it's shown.
+- tinymist exports as you type. The mod runs `typst compile` only when the PDF is missing or older than the note.
+- Herdr's Markdown view doesn't render maths.
+
 ## State: `.context/` in the main checkout
 
 Git-ignored and safe to lose. Each file has one writer.
@@ -22,9 +31,11 @@ Git-ignored and safe to lose. Each file has one writer.
 | File | Writer | Holds |
 |---|---|---|
 | `note.json` | `mods/shearling/nvim.lua` | the open note, from the root |
+| `book.json` | the book pane (`mods/shearling-pdf/`) | each subject's page, 12.5 being halfway down page 12 |
 | `nvim.sock` | Neovim | its server socket |
 
 ## Trying changes
 
 Use a separate Herdr, never the one in use: set `HERDR_APP_HOME`, `HC_SESSION`, scratch `XDG_*` paths and
-`SHEARLING_ROOT` (a copy of the repo with `subjects/`), then open the app from that shell.
+`SHEARLING_ROOT` (a copy of the repo with `subjects/`), then open the app from that shell. A window
+covered by another isn't painted, so take a `herdr-app shot` before reading sizes from it.

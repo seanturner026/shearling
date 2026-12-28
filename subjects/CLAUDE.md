@@ -6,7 +6,7 @@ solve problems unaided and still can weeks later, not that I get through pages q
 ## Files
 
 `../.context/note.json` names the note I have open, and its path says which subject I'm on. If it's
-missing, ask. Each subject folder has:
+missing, ask. `../.context/book.json` has the PDF page I'm on in each book. Each subject folder has:
 
 - `CLAUDE.md`: its book, how its pages are numbered, how I picture the subject. Read it first.
 - `book.pdf`: the book. `jhanswer.pdf`, if there is one: worked answers. Don't rename either:
