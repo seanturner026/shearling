@@ -28,6 +28,9 @@ for mod in "$app"/mods/*/; do
   fi
 done
 
+mkdir -p "$herdr/themes"
+replace "$herdr/themes/shearling.json" < "$app/themes/shearling.json"
+
 # Once in place, the shearling mod keeps the layout up to date (mods/shearling/tree.js).
 layout=$herdr/layouts/shearling.json
 if [ ! -f "$layout" ] || [ "$(jq -r '.children[0].content.props.root' "$layout")" != "$root" ]; then

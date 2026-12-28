@@ -1,6 +1,6 @@
 // Draws nothing: starts Neovim and the tutor, and handles the layout's keys (keys.json).
 import { View, div } from "gpui-kit";
-import { props, run, hc, exec, appHome, checking, focused, nextCommand, notify, shared } from "herdr";
+import { props, run, hc, exec, appHome, checking, focused, nextCommand, notify, shared, setShared } from "herdr";
 import { NVIM, TUTOR, find, shows, tree } from "./tree.js";
 
 function programs(root) {
@@ -95,6 +95,8 @@ export default class Shearling extends View {
 
   focus(name) {
     this.focusedLast = this.address[name];
+    // A PDF pane hidden by the same key doesn't draw again, so it can't clear this itself.
+    setShared("shearling.pdf-focus", null);
     run("pane.focus", { terminal: this.address[name] });
   }
 

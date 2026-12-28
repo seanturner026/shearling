@@ -14,6 +14,8 @@ is for the tutor, not for you: never solve or reveal practice problems, or open 
   deletes a terminal's block when its program ends, so the mod rebuilds the tree.
 - Blocks show terminals by address (`t3`). By name, a block that loads before its terminal stays dead.
 - Terminals are found by name: `shearling-nvim`, `shearling-tutor`.
+- `themes/shearling.json` is Tokyo Night Moon, like Neovim, so the space around a terminal's text matches it.
+  Named after the layout, it isn't offered for others.
 
 ## The PDF panes
 

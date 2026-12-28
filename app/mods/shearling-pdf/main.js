@@ -84,7 +84,8 @@ export default class Pdf extends View {
   }
 
   isShown() {
-    const side = layout().children?.find((node) => node.id === "side");
+    const panes = layout().children?.find((node) => node.id === "panes");
+    const side = panes?.children.find((node) => node.id === "side");
     return side?.active === this.part && !side.hidden;
   }
 
@@ -164,7 +165,7 @@ export default class Pdf extends View {
   }
 
   pageWidth() {
-    return Math.min(this.size.width - 2 * GAP, MAX_WIDTH);
+    return Math.min(this.size.width, MAX_WIDTH);
   }
 
   // From the top of one page to the top of the next.
