@@ -15,6 +15,9 @@ mkdir -p "$root/.context"
 # Writes stdin to a file in one step, so Herdr never reads half of it.
 replace() { local tmp; tmp=$(mktemp "$1.XXXXXX"); cat > "$tmp"; mv "$tmp" "$1"; }
 
+# Where f sends comments made in Neovim here: the tutor's terminal (tree.js).
+replace "$root/.context/agent.json" <<< '{"hc": "shearling-tutor"}'
+
 for mod in "$app"/mods/*/; do
   name=$(basename "$mod")
   if [ -d "$herdr/mods/$name" ]; then

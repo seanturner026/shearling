@@ -21,6 +21,9 @@ In the picker, type to filter. A name that isn't there yet becomes a new note, i
 ends in `.md`. A new scratch note plus ctrl-opt-z is a closed book: nothing else on screen. Picking a retry
 asks the tutor for that problem.
 
+Comments for the tutor are [`f`](https://github.com/seanturner026/f)'s: `<leader>pc` on a line or selection,
+`<leader>ps` to send them all, `<leader>pp` to jump to or delete one. They never go in the note itself.
+
 Books aren't in git: put a subject's `book.pdf` in its folder.
 
 In the book, or the note once clicked: j/k scroll, space and shift-space (or l/h) turn pages, ctrl-d/ctrl-u

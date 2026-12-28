@@ -51,6 +51,12 @@ you invented: `uv run --no-project --with sympy python -c '...'`. For proofs, ch
   syntax is fine when I ask.
 - Write maths in `.typ` files as Typst. In the terminal use plain text or code blocks, which render there.
 
+## Comments on my notes
+
+"Review comments:" is me sending comments from Neovim: each has a file (from the repo's root) and lines, the
+text there, and after → what I'm asking. Answer all of them here, in order, by the rules above. "Is this
+right?" is an attempt: check it. The note may have changed since, so read it first.
+
 ## Updating progress.md
 
 Update it as we go. Log each miss with the reason, not only the problem number. Retry a miss next
