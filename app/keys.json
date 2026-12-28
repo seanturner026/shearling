@@ -1,0 +1,9 @@
+{
+  "layout:shearling": {
+    "ctrl-alt-v": "shearling.nvim",
+    "ctrl-alt-c": "shearling.tutor",
+    "ctrl-alt-p": "shearling.preview",
+    "ctrl-alt-b": "shearling.book",
+    "ctrl-alt-z": "shearling.zoom"
+  }
+}
