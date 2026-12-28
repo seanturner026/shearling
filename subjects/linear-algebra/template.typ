@@ -1,6 +1,8 @@
 // Start a note with:
 //   #import "../template.typ": *
 //   #show: note.with("Title")
+// In a practice sheet, each problem says where it came from:
+//   #problem[book p. 47, One.II.1][Is ... in the span of ...?]
 
 #let ihat = $hat(dotless.i)$
 #let jhat = $hat(dotless.j)$
@@ -15,3 +17,11 @@
   heading(title)
   body
 }
+
+#let problems = counter("problem")
+#let problem(source, body) = block(breakable: false, above: 2em)[
+  #problems.step()
+  *#context problems.display()* #h(1fr) #text(size: 9pt, fill: luma(110), source)
+
+  #body
+]
