@@ -26,6 +26,13 @@ is for the tutor, not for you: never solve or reveal practice problems, or open 
 - tinymist exports as you type. The mod runs `typst compile` only when the PDF is missing or older than the note.
 - Herdr's Markdown view doesn't render maths.
 
+## The picker
+
+- `mods/shearling-picker/` lists and chooses; the `shearling` mod acts on it (shared `shearling.pick`), since
+  the picker is gone once it closes. It lists only `.typ` and `.md` files and the Retry table, never a PDF.
+- `nvim --remote` starts a second Neovim if the first doesn't answer, so `edit()` waits for an answer first.
+- A popup is as tall as its content, so its list needs a height.
+
 ## State: `.context/` in the main checkout
 
 Git-ignored and safe to lose. Each file has one writer.
