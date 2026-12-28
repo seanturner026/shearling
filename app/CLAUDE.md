@@ -42,6 +42,8 @@ Git-ignored and safe to lose. Each file has one writer.
 | `note.json` | `mods/shearling/nvim.lua` | the open note, from the root |
 | `book.json` | the book pane (`mods/shearling-pdf/`) | each subject's page, 12.5 being halfway down page 12 |
 | `nvim.sock` | Neovim | its server socket |
+| `agent.json` | `install.sh` | the terminal comments go to |
+| `comments.json` | [`f`](https://github.com/seanturner026/f) | comments not sent yet |
 
 ## Trying changes
 
