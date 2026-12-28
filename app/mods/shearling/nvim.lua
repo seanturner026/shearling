@@ -1,5 +1,5 @@
 -- Loaded only by the Neovim that shearling starts. Records the open note in .context/note.json
--- (this is its only writer) and reopens it on the next start.
+-- (this is its only writer) and reopens it on the next start, or else the last note edited.
 local root = vim.fn.getcwd()
 local state = root .. "/.context/note.json"
 
@@ -25,12 +25,26 @@ vim.api.nvim_create_autocmd("BufEnter", {
     end,
 })
 
-local function reopen()
+local function last_open()
     local ok, saved = pcall(function()
         return vim.json.decode(table.concat(vim.fn.readfile(state)))
     end)
-    if ok and vim.fn.argc() == 0 and vim.fn.filereadable(root .. "/" .. saved.note) == 1 then
-        vim.cmd.edit(vim.fn.fnameescape(root .. "/" .. saved.note))
+    local path = ok and root .. "/" .. saved.note
+    return path and vim.fn.filereadable(path) == 1 and path or nil
+end
+
+local function last_edited()
+    local notes = vim.fn.glob(root .. "/subjects/*/notes/**/*.{typ,md}", true, true)
+    table.sort(notes, function(a, b)
+        return vim.fn.getftime(a) > vim.fn.getftime(b)
+    end)
+    return notes[1]
+end
+
+local function reopen()
+    local note = vim.fn.argc() == 0 and (last_open() or last_edited())
+    if note then
+        vim.cmd.edit(vim.fn.fnameescape(note))
     end
 end
 
