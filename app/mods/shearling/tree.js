@@ -31,12 +31,16 @@ export function tree(root, address) {
     id: "root",
     type: "row",
     title: "Shearling",
+    theme: layout().theme ?? "shearling",
     movable: false,
-    divider: { width: 1, color: "border" },
     children: [
       { id: "keys", type: "block", size: { px: 1 }, content: { mod: "shearling", props: { root } } },
-      ...terminal(NVIM),
-      { ...kept("side"), type: "stack", active, children: views },
+      {
+        id: "panes",
+        type: "row",
+        divider: { width: 1, color: "border" },
+        children: [...terminal(NVIM), { ...kept("side"), type: "stack", active, children: views }],
+      },
     ],
   };
 }

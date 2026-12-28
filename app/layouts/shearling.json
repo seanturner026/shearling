@@ -2,6 +2,7 @@
   "id": "root",
   "type": "row",
   "title": "Shearling",
+  "theme": "shearling",
   "children": [
     { "id": "keys", "type": "block", "size": { "px": 1 }, "content": { "mod": "shearling", "props": { "root": "$ROOT" } } }
   ]

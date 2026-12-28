@@ -1,6 +1,6 @@
 // Draws nothing: starts Neovim and the tutor, and handles the layout's keys (keys.json).
 import { View, div } from "gpui-kit";
-import { props, run, hc, exec, appHome, checking, focused, nextCommand, notify } from "herdr";
+import { props, run, hc, exec, appHome, checking, focused, nextCommand, notify, shared, setShared } from "herdr";
 import { NVIM, TUTOR, find, shows, tree } from "./tree.js";
 
 function programs(root) {
@@ -85,15 +85,18 @@ export default class Shearling extends View {
   async preview() {
     await this.nvim();
     this.show("preview");
+    run("shearling-pdf.shown");
   }
 
   async book() {
-    await this.nvim();
     this.show("book");
+    run("shearling-pdf.focus");
   }
 
   focus(name) {
     this.focusedLast = this.address[name];
+    // A PDF pane hidden by the same key doesn't draw again, so it can't clear this itself.
+    setShared("shearling.pdf-focus", null);
     run("pane.focus", { terminal: this.address[name] });
   }
 
@@ -112,7 +115,8 @@ export default class Shearling extends View {
     }
     // Herdr reports no focus while it has no spaces.
     const at = focused()?.terminal ?? this.focusedLast;
-    run("layout.hide", { id: at === this.address[TUTOR] ? "nvim" : "side" });
+    const onSide = shared("shearling.pdf-focus") || at === this.address[TUTOR];
+    run("layout.hide", { id: onSide ? "nvim" : "side" });
   }
 
   render() {
