@@ -1,10 +1,12 @@
 // Draws nothing: starts Neovim and the tutor, and handles the layout's keys (keys.json).
 import { View, div } from "gpui-kit";
-import { props, run, hc, exec, appHome, checking, focused, nextCommand, notify, shared, setShared } from "herdr";
+import { props, run, hc, exec, appHome, checking, focused, nextCommand, notify, shared, setShared, readTextFile, writeTextFile } from "herdr";
 import { NVIM, TUTOR, find, shows, tree } from "./tree.js";
 
+const socketIn = (root) => `${root}/.context/nvim.sock`;
+
 function programs(root) {
-  const socket = `${root}/.context/nvim.sock`;
+  const socket = socketIn(root);
   return {
     [NVIM]: {
       cwd: root,
@@ -91,6 +93,44 @@ export default class Shearling extends View {
   async book() {
     this.show("book");
     run("shearling-pdf.focus");
+  }
+
+  // What the picker chose: a problem to retry, or a file, with its text if it's new.
+  async pick() {
+    const { retry, subject, path, text } = shared("shearling.pick");
+    if (retry) {
+      await this.tutor();
+      // Not awaited: hc holds it while you have a half-typed message, and other keys must still work.
+      this.reported(() => this.tell(`Let's do the ${subject} retry that's due: ${retry}`));
+      return;
+    }
+    if (text) await this.create(`${this.root}/${path}`, text);
+    await this.nvim();
+    await this.edit(`${this.root}/${path}`);
+  }
+
+  async create(file, text) {
+    if ((await readTextFile(file)) !== null) return;
+    await exec("mkdir", ["-p", file.replace(/\/[^/]*$/, "")]);
+    await writeTextFile(file, text, null);
+  }
+
+  async edit(file) {
+    const server = ["--headless", "--server", socketIn(this.root)];
+    // --remote starts another Neovim if this one doesn't answer, so wait until it does.
+    for (let tries = 0; ; tries++) {
+      const { code } = await exec("nvim", [...server, "--remote-expr", 'execute("stopinsert")'], { timeout: 3000 }).catch(() => ({ code: 1 }));
+      if (code === 0) break;
+      if (tries === 10) throw new Error("Neovim isn't answering. Is it waiting for a key?");
+      await exec("sleep", ["0.3"]);
+    }
+    const r = await exec("nvim", [...server, "--remote", file], { timeout: 5000 });
+    if (r.code !== 0) throw new Error(r.stderr.trim() || "Neovim couldn't open the note");
+  }
+
+  async tell(message) {
+    const r = await hc(["send", this.address[TUTOR], message]);
+    if (r.code !== 0) throw new Error(r.stderr.trim() || "Couldn't reach the tutor");
   }
 
   focus(name) {

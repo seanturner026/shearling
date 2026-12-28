@@ -19,7 +19,8 @@ export function shows(address) {
 export function tree(root, address) {
   const kept = (id) => {
     const { size, hidden } = find(id) ?? {};
-    return { id, ...(size && { size }), ...(hidden && { hidden }) };
+    // Without Neovim's block, the split's size includes the share Herdr took from it.
+    return { id, ...(size && find("nvim") && { size }), ...(hidden && { hidden }) };
   };
   const terminal = (name) =>
     address[name] ? [{ ...kept(BLOCK[name]), type: "block", content: { terminal: address[name] } }] : [];

@@ -1,5 +1,6 @@
 {
   "layout:shearling": {
+    "ctrl-space": "mod.open:shearling-picker",
     "ctrl-alt-v": "shearling.nvim",
     "ctrl-alt-c": "shearling.tutor",
     "ctrl-alt-p": "shearling.preview",

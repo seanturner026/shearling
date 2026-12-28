@@ -10,11 +10,16 @@ in the [Herdr](https://herdr.dev) desktop app.
 
 | Key | Does |
 |---|---|
+| ctrl-space | picker: problems due for retry, notes, subjects; again closes it |
 | ctrl-opt-v | focus Neovim |
 | ctrl-opt-c | show the tutor |
 | ctrl-opt-p | show the rendered note, and stay in Neovim |
 | ctrl-opt-b | show the book, on the page you left |
 | ctrl-opt-z | zoom the focused pane, and back |
+
+In the picker, type to filter. A name that isn't there yet becomes a new note, in Typst, or Markdown if it
+ends in `.md`. A new scratch note plus ctrl-opt-z is a closed book: nothing else on screen. Picking a retry
+asks the tutor for that problem.
 
 Books aren't in git: put a subject's `book.pdf` in its folder.
 
