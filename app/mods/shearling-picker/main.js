@@ -3,7 +3,7 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
 import { layout, props, run, theme, settings, setShared, closeOverlay, checking, notify } from "herdr";
-import { closeNote, gather, newNote, scratchName } from "./rows.js";
+import { gather, newNote, scratchName } from "./rows.js";
 
 const ROW = 30;
 const HEAD = 28;
@@ -27,25 +27,14 @@ export default class Picker extends View {
     cx.timer.after(200, () => this.input.focus());
     if (checking()) return;
     this.root = layout().children?.find((node) => node.id === "keys")?.content.props.root;
-    cx.spawn((cx) => this.load(cx));
-  }
-
-  async load(cx) {
-    try {
-      Object.assign(this, await gather(this.root));
-    } catch (error) {
-      notify({ title: "Shearling", body: String(error?.message ?? error), level: "error" });
-    }
-    cx.notify();
-  }
-
-  // Closes the selected note in Neovim. The file stays, and so does its row.
-  async closeNote(cx) {
-    const row = this.choices()[this.at];
-    if (!row?.loaded) return;
-    const problem = await closeNote(this.root, row.path);
-    if (problem) notify({ title: `Couldn't close ${row.label}`, body: problem, level: "error" });
-    await this.load(cx);
+    cx.spawn(async (cx) => {
+      try {
+        Object.assign(this, await gather(this.root));
+      } catch (error) {
+        notify({ title: "Shearling", body: String(error?.message ?? error), level: "error" });
+      }
+      cx.notify();
+    });
   }
 
   // What's typed filters the list by words, and names the new note.
@@ -103,7 +92,6 @@ export default class Picker extends View {
     const by = { down: 1, "ctrl-j": 1, "ctrl-n": 1, up: -1, "ctrl-k": -1, "ctrl-p": -1 }[event.keystroke];
     if (event.keystroke === "escape") this.close();
     else if (by) this.move(by, cx);
-    else if (event.keystroke === "ctrl-x") cx.spawn((cx) => this.closeNote(cx));
     else return;
     cx.stop_propagation();
   }
@@ -144,8 +132,7 @@ export default class Picker extends View {
           .children(rows.map((row, i) => ({ row, top: tops[i] - this.scroll }))
             .filter(({ row, top }) => top + heightOf(row) > 0 && top < this.listHeight)
             .map(({ row, top }) => this.row(t, row, row.id === selected?.id).absolute().left(0).right(0).top(top).h(heightOf(row)))),
-      )
-      .child(div().flex_none().px(10).text_size(11).text_color(t.dim).child("⏎ open · ctrl-x close in Neovim · ○ open there"));
+      );
   }
 
   row(t, row, on) {
@@ -158,7 +145,7 @@ export default class Picker extends View {
       .hover((s) => s.bg(t.hover))
       .on_click((_e, cx) => this.pick(row, cx))
       .child(div().w(10).flex_none().text_color(row.kind === "retry" ? t.blocked : t.accent)
-        .child(row.kind === "retry" || row.open ? "●" : row.loaded ? "○" : row.kind === "new" || row.kind === "scratch" ? "+" : ""))
+        .child(row.kind === "retry" || row.open ? "●" : row.kind === "new" || row.kind === "scratch" ? "+" : ""))
       .child(div().flex_1().min_w(0).truncate().text_color(t.foreground).child(row.label))
       .child(div().flex_none().text_size(11).text_color(t.dim).child([many && row.subject, row.side].filter(Boolean).join(" · ")));
   }

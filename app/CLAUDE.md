@@ -32,8 +32,7 @@ is for the tutor, not for you: never solve or reveal practice problems, or open 
   the picker is gone once it closes. It lists only `.typ` and `.md` files and the Retry table, never a PDF.
 - `nvim --remote` starts a second Neovim if the first doesn't answer, so `edit()` waits for an answer first.
 - A popup is as tall as its content, so its list needs a height.
-
-- It asks Neovim what's open, and closes notes, through the `Shearling` functions in `mods/shearling/nvim.lua`.
+- It finds and starts things to study. Closing buffers and managing files is Neovim's job, so leave that out.
 
 ## Scrolling from anywhere
 
