@@ -21,9 +21,9 @@ in the [Herdr](https://herdr.dev) desktop app.
 | ctrl-opt-b | show the book, on the page you left |
 | ctrl-opt-z | zoom the focused pane, and back |
 
-In the picker, type to filter. A name that isn't there yet becomes a new note, in Typst, or Markdown if it
-ends in `.md`. A new scratch note plus ctrl-opt-z is a closed book: nothing else on screen. Picking a retry
-asks the tutor for that problem.
+In the picker, type to filter. ctrl-n makes a note with the name you typed, from the subject's template, or in
+Markdown if it ends in `.md`. With nothing typed it makes a scratch note; that plus ctrl-opt-z is a closed book:
+nothing else on screen. Picking a retry asks the tutor for that problem.
 To delete or rename files, use oil in Neovim (`-`).
 
 Ask the tutor for practice and it writes a problem sheet to `practice/`, which the picker lists. Work on

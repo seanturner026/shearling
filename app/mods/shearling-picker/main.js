@@ -55,6 +55,11 @@ export default class Picker extends View {
     return this.shown().filter((row) => row.kind !== "head");
   }
 
+  // What ctrl-n makes: a note with the typed name, or a scratch note.
+  newest() {
+    return this.choices().find((row) => row.kind === "new" || row.kind === "scratch");
+  }
+
   async pick(row, cx) {
     if (!row) return;
     if (row.kind === "subject" && !row.path) {
@@ -89,9 +94,10 @@ export default class Picker extends View {
   }
 
   key(event, cx) {
-    const by = { down: 1, "ctrl-j": 1, "ctrl-n": 1, up: -1, "ctrl-k": -1, "ctrl-p": -1 }[event.keystroke];
+    const by = { down: 1, "ctrl-j": 1, up: -1, "ctrl-k": -1 }[event.keystroke];
     if (event.keystroke === "escape") this.close();
     else if (by) this.move(by, cx);
+    else if (event.keystroke === "ctrl-n") this.pick(this.newest(), cx);
     else return;
     cx.stop_propagation();
   }
@@ -139,6 +145,7 @@ export default class Picker extends View {
     if (row.kind === "head") {
       return div().px(10).pt(9).text_size(11).font_semibold().text_color(t.dim).child(row.label);
     }
+    const side = row.id === this.newest()?.id ? "ctrl-n" : row.side;
     const many = this.subjects.length > 1 && row.kind !== "subject";
     return h_flex().id(row.id).px(10).gap(8).items_center().rounded(6).cursor_pointer()
       .when(on, (el) => el.bg(t.selected))
@@ -147,6 +154,6 @@ export default class Picker extends View {
       .child(div().w(10).flex_none().text_color(row.kind === "retry" ? t.blocked : t.accent)
         .child(row.kind === "retry" || row.open ? "●" : row.kind === "new" || row.kind === "scratch" ? "+" : ""))
       .child(div().flex_1().min_w(0).truncate().text_color(t.foreground).child(row.label))
-      .child(div().flex_none().text_size(11).text_color(t.dim).child([many && row.subject, row.side].filter(Boolean).join(" · ")));
+      .child(div().flex_none().text_size(11).text_color(t.dim).child([many && row.subject, side].filter(Boolean).join(" · ")));
   }
 }
