@@ -1,6 +1,14 @@
 {
   "layout:shearling": {
     "ctrl-space": "mod.open:shearling-picker",
+    "cmd-e": "shearling.swap",
+    "cmd-1": "shearling.tutor",
+    "cmd-2": "shearling.preview",
+    "cmd-3": "shearling.book",
+    "cmd-j": "shearling.down",
+    "cmd-k": "shearling.up",
+    "cmd-shift-j": "shearling.next",
+    "cmd-shift-k": "shearling.prev",
     "ctrl-alt-v": "shearling.nvim",
     "ctrl-alt-c": "shearling.tutor",
     "ctrl-alt-p": "shearling.preview",

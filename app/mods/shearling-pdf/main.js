@@ -9,6 +9,9 @@ const GAP = 12;
 const MAX_WIDTH = 1000;
 const SWAP_MS = 200;
 
+// The shearling mod's scroll keys, as the ones this pane takes when it has the keyboard.
+const SCROLL = { down: "j", up: "k", next: "space", prev: "shift-space" };
+
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
 export default class Pdf extends View {
@@ -29,6 +32,7 @@ export default class Pdf extends View {
         const command = await nextCommand();
         if (command === "focus") this.handle.focus();
         if (command === "shown" || command === "focus") this.refresh(cx);
+        if (SCROLL[command]) this.key({ keystroke: SCROLL[command] }, cx);
         cx.notify();
       }
     });

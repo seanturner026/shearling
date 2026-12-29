@@ -3,6 +3,9 @@ import { View, div } from "gpui-kit";
 import { props, run, hc, exec, appHome, checking, focused, nextCommand, notify, shared, setShared, readTextFile, writeTextFile } from "herdr";
 import { NVIM, TUTOR, find, shows, tree } from "./tree.js";
 
+// How far each scroll key moves the tutor. The PDF panes have their own steps.
+const SCROLL = { down: { lines: 3 }, up: { lines: -3 }, next: { pages: 0.9 }, prev: { pages: -0.9 } };
+
 const socketIn = (root) => `${root}/.context/nvim.sock`;
 
 function programs(root) {
@@ -35,7 +38,7 @@ export default class Shearling extends View {
       });
       for (;;) {
         const command = await nextCommand();
-        await this.reported(() => this[command]?.());
+        await this.reported(() => (SCROLL[command] ? this.scroll(command) : this[command]?.()));
       }
     });
   }
@@ -91,8 +94,27 @@ export default class Shearling extends View {
   }
 
   async book() {
-    this.show("book");
+    this.enterPdf("book");
+  }
+
+  enterPdf(part) {
+    this.show(part);
     run("shearling-pdf.focus");
+  }
+
+  // Between Neovim and whatever the split shows.
+  async swap() {
+    if (this.onSide()) return this.nvim();
+    const { active } = find("side");
+    return active === "tutor" ? this.tutor() : this.enterPdf(active);
+  }
+
+  // Moves what the split shows, wherever the keyboard is.
+  scroll(command) {
+    const side = find("side");
+    if (side.hidden) return;
+    if (side.active !== "tutor") run(`shearling-pdf.${command}`);
+    else if (this.address[TUTOR]) run("terminal.scroll", { terminal: this.address[TUTOR], ...SCROLL[command] });
   }
 
   // What the picker chose: a problem to retry, or a file, with its text if it's new.
@@ -146,6 +168,14 @@ export default class Shearling extends View {
     run("layout.select", { stack: "side", child });
   }
 
+  onSide() {
+    if (!find("nvim") || find("nvim").hidden) return true;
+    if (shared("shearling.pdf-focus")) return true;
+    // Herdr reports no focus while it has no spaces.
+    const at = focused()?.terminal ?? this.focusedLast;
+    return find("side").active === "tutor" && at === this.address[TUTOR];
+  }
+
   zoom() {
     if (!find("nvim")) return;
     if (find("side").hidden || find("nvim").hidden) {
@@ -153,10 +183,10 @@ export default class Shearling extends View {
       run("layout.show", { id: "nvim" });
       return;
     }
-    // Herdr reports no focus while it has no spaces.
-    const at = focused()?.terminal ?? this.focusedLast;
-    const onSide = shared("shearling.pdf-focus") || at === this.address[TUTOR];
+    const onSide = this.onSide();
     run("layout.hide", { id: onSide ? "nvim" : "side" });
+    // Hiding Neovim takes the keyboard from a PDF pane.
+    if (onSide && find("side").active !== "tutor") run("shearling-pdf.focus");
   }
 
   render() {

@@ -25,6 +25,48 @@ vim.api.nvim_create_autocmd("BufEnter", {
     end,
 })
 
+-- What the picker calls, through --remote-expr.
+Shearling = {}
+
+local function note_buffers()
+    local bufs = vim.tbl_filter(function(info)
+        return note_path(info.bufnr) ~= nil
+    end, vim.fn.getbufinfo({ buflisted = 1 }))
+    table.sort(bufs, function(a, b)
+        return a.lastused > b.lastused
+    end)
+    return bufs
+end
+
+function Shearling.open_notes()
+    return vim.json.encode(vim.tbl_map(function(info)
+        return note_path(info.bufnr)
+    end, note_buffers()))
+end
+
+-- Closes a note, keeping its windows. Returns why it couldn't, or "".
+function Shearling.close(note)
+    local target, other
+    for _, info in ipairs(note_buffers()) do
+        if note_path(info.bufnr) == note then
+            target = info
+        else
+            other = other or info.bufnr
+        end
+    end
+    if not target then
+        return ""
+    end
+    if target.changed == 1 then
+        return "It has unsaved changes"
+    end
+    for _, win in ipairs(target.windows) do
+        vim.api.nvim_win_set_buf(win, other or vim.api.nvim_create_buf(true, false))
+    end
+    vim.api.nvim_buf_delete(target.bufnr, {})
+    return ""
+end
+
 local function last_open()
     local ok, saved = pcall(function()
         return vim.json.decode(table.concat(vim.fn.readfile(state)))

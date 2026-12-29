@@ -47,14 +47,29 @@ async function files(root) {
   }).sort((a, b) => b.edited - a.edited);
 }
 
+/** Evaluates a Vimscript expression in the running Neovim, or null if it doesn't answer. */
+async function ask(root, expr) {
+  const server = ["--headless", "--server", `${root}/.context/nvim.sock`];
+  const r = await exec("nvim", [...server, "--remote-expr", expr], { timeout: 2000 }).catch(() => null);
+  return r?.code === 0 ? r.stdout.trim() : null;
+}
+
+/** Closes a note in Neovim; the file stays. Returns why it couldn't, or "". */
+export async function closeNote(root, path) {
+  const answer = await ask(root, `v:lua.Shearling.close('${path.replaceAll("'", "''")}')`);
+  return answer ?? "Neovim isn't answering";
+}
+
 /** { rows, subjects, current, paths }: due retries, recent notes, then everything else. */
 export async function gather(root, now = new Date()) {
-  const [all, dirs, saved] = await Promise.all([
+  const [all, dirs, saved, buffers] = await Promise.all([
     files(root),
     exec("find", ["subjects", "-mindepth", "1", "-maxdepth", "1", "-type", "d"], { cwd: root }),
     readTextFile(`${root}/.context/note.json`),
+    ask(root, "v:lua.Shearling.open_notes()"),
   ]);
   const open = saved && JSON.parse(saved).note;
+  const loaded = buffers ? JSON.parse(buffers) : [open];
   const subjects = dirs.stdout.split("\n").filter(Boolean).map((dir) => dir.split("/")[1]).sort();
   const current = subjects.find((s) => s === open?.split("/")[1]) ?? subjects[0];
   const today = isoDate(now);
@@ -66,7 +81,8 @@ export async function gather(root, now = new Date()) {
   ))).flat().sort((a, b) => a.next.localeCompare(b.next));
 
   const file = (f) => ({
-    kind: "file", id: f.path, label: stem(f.path), subject: f.subject, path: f.path, open: f.path === open,
+    kind: "file", id: f.path, label: stem(f.path), subject: f.subject, path: f.path,
+    loaded: loaded.includes(f.path), open: f.path === open && loaded.includes(f.path),
     side: ago(now.getTime() / 1000 - f.edited),
   });
   const notes = all.filter((f) => f.folder === "notes");
