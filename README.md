@@ -23,7 +23,7 @@ in the [Herdr](https://herdr.dev) desktop app.
 
 In the picker, type to filter. A name that isn't there yet becomes a new note, in Typst, or Markdown if it
 ends in `.md`. A new scratch note plus ctrl-opt-z is a closed book: nothing else on screen. Picking a retry
-asks the tutor for that problem. ctrl-x closes a note in Neovim and keeps the file; `○` marks the open ones.
+asks the tutor for that problem.
 To delete or rename files, use oil in Neovim (`-`).
 
 Ask the tutor for practice and it writes a problem sheet to `practice/`, which the picker lists. Work on
