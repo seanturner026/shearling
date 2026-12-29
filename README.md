@@ -11,6 +11,10 @@ in the [Herdr](https://herdr.dev) desktop app.
 | Key | Does |
 |---|---|
 | ctrl-space | picker: problems due for retry, notes, subjects; again closes it |
+| cmd-e | jump between Neovim and the split |
+| cmd-1 / cmd-2 / cmd-3 | the split shows the tutor, the rendered note, or the book |
+| cmd-j / cmd-k | scroll the split without leaving Neovim |
+| cmd-shift-j / cmd-shift-k | next or previous page there |
 | ctrl-opt-v | focus Neovim |
 | ctrl-opt-c | show the tutor |
 | ctrl-opt-p | show the rendered note, and stay in Neovim |
@@ -19,7 +23,8 @@ in the [Herdr](https://herdr.dev) desktop app.
 
 In the picker, type to filter. A name that isn't there yet becomes a new note, in Typst, or Markdown if it
 ends in `.md`. A new scratch note plus ctrl-opt-z is a closed book: nothing else on screen. Picking a retry
-asks the tutor for that problem.
+asks the tutor for that problem. ctrl-x closes a note in Neovim and keeps the file; `○` marks the open ones.
+To delete or rename files, use oil in Neovim (`-`).
 
 Ask the tutor for practice and it writes a problem sheet to `practice/`, which the picker lists. Work on
 paper, then type your answers to the tutor or drop in a photo.

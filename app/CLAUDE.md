@@ -33,6 +33,13 @@ is for the tutor, not for you: never solve or reveal practice problems, or open 
 - `nvim --remote` starts a second Neovim if the first doesn't answer, so `edit()` waits for an answer first.
 - A popup is as tall as its content, so its list needs a height.
 
+- It asks Neovim what's open, and closes notes, through the `Shearling` functions in `mods/shearling/nvim.lua`.
+
+## Scrolling from anywhere
+
+cmd-j and the like go to the `shearling` mod, which passes them to what the split shows: a PDF pane, or the
+tutor's terminal (`terminal.scroll`). A Markdown note has no scroll position to set, so they skip it.
+
 ## State: `.context/` in the main checkout
 
 Git-ignored and safe to lose. Each file has one writer.
